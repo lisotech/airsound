@@ -73,14 +73,19 @@
             </div>
         </div>
 
-        <!-- Hamburger Menu Button -->
-        <div class="relative">
+        <!-- Right Controls: Upload Button + Hamburger Menu -->
+        <div class="flex items-center space-x-3 relative">
+            <button onclick="openUploadOptionsModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-400 text-white text-sm font-bold flex items-center space-x-2 shadow-lg shadow-orange-600/30 border border-orange-400/30 transition focus:outline-none">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>Upload</span>
+            </button>
+
             <button onclick="toggleMenuDropdown(event)" class="w-10 h-10 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-orange-500 flex items-center justify-center border border-orange-500/30 transition focus:outline-none">
                 <i class="fa-solid fa-bars text-lg"></i>
             </button>
 
             <!-- Dropdown Menu Popup -->
-            <div id="menuDropdown" class="absolute right-0 mt-2 w-48 bg-neutral-900 rounded-2xl shadow-xl border border-orange-500/30 py-2 hidden z-50">
+            <div id="menuDropdown" class="absolute right-0 top-12 w-48 bg-neutral-900 rounded-2xl shadow-xl border border-orange-500/30 py-2 hidden z-50">
                 <button onclick="handleMenuOption('upload')" class="w-full text-left px-4 py-2.5 text-sm text-orange-400 hover:bg-orange-950/50 hover:text-orange-300 flex items-center space-x-2 transition">
                     <i class="fa-solid fa-cloud-arrow-up w-5 text-orange-500"></i>
                     <span>Upload</span>
@@ -118,16 +123,97 @@
                 <p class="text-orange-300/80 text-sm md:text-base leading-relaxed">
                     Connect directly with creators worldwide. Stream previews, purchase high-quality tracks instantly, or upload your own masterpieces to start earning.
                 </p>
-                <div class="pt-2">
-                    <span class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-orange-500/10 border border-orange-500/30 text-lg font-bold text-orange-400">
-                        <i class="fa-regular fa-calendar-check text-orange-500"></i>
-                        <span>Launching on 05th December 2026</span>
-                    </span>
+                
+                <!-- Upload || Download || Play Bar & Action -->
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                    <button onclick="openUploadOptionsModal()" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold shadow-lg shadow-orange-600/30 border border-orange-400/30 transition">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Upload</span>
+                    </button>
+
+                    <div class="inline-flex items-center space-x-3 px-5 py-2.5 rounded-xl bg-orange-500/10 border border-orange-500/30 text-sm md:text-base font-extrabold tracking-wide text-orange-400">
+                        <button onclick="openUploadOptionsModal()" class="hover:text-orange-200 transition">Upload</button>
+                        <span class="text-orange-600 font-black">||</span>
+                        <span>Download</span>
+                        <span class="text-orange-600 font-black">||</span>
+                        <span>Play</span>
+                    </div>
                 </div>
             </div>
         </section>
 
     </main>
+
+    <!-- Upload Options Pop-Out Modal (1. E-mail, 2. WhatsApp, 3. Call) -->
+    <div id="uploadOptionsModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-neutral-950 text-orange-500 w-full max-w-md rounded-3xl p-6 md:p-8 space-y-5 border border-orange-500/40 shadow-2xl relative">
+            <div class="flex items-center justify-between border-b border-orange-900/40 pb-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-orange-950/60 text-orange-500 flex items-center justify-center border border-orange-500/30">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-orange-500">Upload Your Music</h3>
+                        <p class="text-xs text-orange-400/70">Choose your preferred submission method</p>
+                    </div>
+                </div>
+                <button onclick="closeUploadOptionsModal()" class="text-orange-400 hover:text-orange-300 p-2 rounded-lg hover:bg-neutral-900 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <!-- 1. E-mail -->
+                <a href="mailto:upload@airsoundmusic.com?subject=Music%20Upload%20Submission%20-%20AirSound%20Music" class="flex items-center justify-between p-4 rounded-2xl bg-neutral-900 hover:bg-orange-950/40 border border-orange-500/30 hover:border-orange-500 transition group">
+                    <div class="flex items-center space-x-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 font-extrabold text-sm flex items-center justify-center border border-orange-500/30">1</span>
+                        <div class="w-10 h-10 rounded-xl bg-orange-600/20 text-orange-500 flex items-center justify-center">
+                            <i class="fa-solid fa-envelope text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-orange-400 group-hover:text-orange-300 text-sm">E-mail</p>
+                            <p class="text-xs text-orange-300/60">upload@airsoundmusic.com</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-orange-500/60 group-hover:text-orange-400"></i>
+                </a>
+
+                <!-- 2. WhatsApp -->
+                <a href="https://wa.me/260974101130?text=Hello%20AirSound%20Music%2C%20I%20would%20like%20to%20upload%20my%20track." target="_blank" class="flex items-center justify-between p-4 rounded-2xl bg-neutral-900 hover:bg-emerald-950/30 border border-orange-500/30 hover:border-emerald-500/60 transition group">
+                    <div class="flex items-center space-x-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-extrabold text-sm flex items-center justify-center border border-emerald-500/30">2</span>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-emerald-400 group-hover:text-emerald-300 text-sm">WhatsApp</p>
+                            <p class="text-xs text-orange-300/60">+260974101130</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-emerald-500/60 group-hover:text-emerald-400"></i>
+                </a>
+
+                <!-- 3. Call -->
+                <a href="tel:+260974101130" class="flex items-center justify-between p-4 rounded-2xl bg-neutral-900 hover:bg-sky-950/30 border border-orange-500/30 hover:border-sky-500/60 transition group">
+                    <div class="flex items-center space-x-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 font-extrabold text-sm flex items-center justify-center border border-sky-500/30">3</span>
+                        <div class="w-10 h-10 rounded-xl bg-sky-600/20 text-sky-400 flex items-center justify-center">
+                            <i class="fa-solid fa-phone text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sky-400 group-hover:text-sky-300 text-sm">Call</p>
+                            <p class="text-xs text-orange-300/60">+260974101130</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-phone-volume text-sky-500/60 group-hover:text-sky-400"></i>
+                </a>
+            </div>
+
+            <button onclick="closeUploadOptionsModal()" class="w-full py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-orange-400 border border-orange-500/30 text-sm font-semibold transition">
+                Cancel
+            </button>
+        </div>
+    </div>
 
     <!-- Upload Track Modal -->
     <div id="uploadModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
@@ -226,6 +312,9 @@
 
     <div style="text-align: center; padding: 12px 0; background: #111827; color: white;">
         <strong>AirSound Music</strong>
+        <div style="font-size: 13px; color: #f97316; font-weight: 700; margin-top: 4px; letter-spacing: 0.05em;">
+            Upload || Download || Play
+        </div>
     </div>
 
     <footer style="background:#1f2937; color:white; padding:12px 10px; text-align:center;">
@@ -311,12 +400,21 @@
         function handleMenuOption(option) {
             document.getElementById('menuDropdown').classList.add('hidden');
             if (option === 'upload') {
-                openUploadModal();
+                openUploadOptionsModal();
             } else if (option === 'contact') {
                 openContactModal();
             } else if (option === 'about') {
                 openAboutModal();
             }
+        }
+
+        // Upload Options Pop-out Modal
+        function openUploadOptionsModal() {
+            document.getElementById('uploadOptionsModal').classList.remove('hidden');
+        }
+
+        function closeUploadOptionsModal() {
+            document.getElementById('uploadOptionsModal').classList.add('hidden');
         }
 
         // Upload Modal
@@ -351,13 +449,28 @@
             closeUploadModal();
         }
 
+        // Close modals on backdrop click
         window.addEventListener('click', (e) => {
             const dropdown = document.getElementById('menuDropdown');
             const target = e.target;
             if (!target.closest('button[onclick*="toggleMenuDropdown"]') && !dropdown.contains(target)) {
                 dropdown.classList.add('hidden');
             }
+
+            if (target === document.getElementById('uploadOptionsModal')) {
+                closeUploadOptionsModal();
+            }
+            if (target === document.getElementById('uploadModal')) {
+                closeUploadModal();
+            }
+            if (target === document.getElementById('aboutModal')) {
+                closeAboutModal();
+            }
+            if (target === document.getElementById('contactModal')) {
+                closeContactModal();
+            }
         });
     </script>
 </body>
 </html>
+```[cite: 3]
